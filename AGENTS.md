@@ -4,7 +4,13 @@
 
 ## 项目现状
 
-`ql_video_editor`。仓库刚初始化，根目录只有一行标题的 `README.md`，还没有应用代码，没有 Android 工程，没有 Windows 安装包，也没有 APK。还没发过版。
+轻剪（`ql_video_editor`）。Flutter 应用在 `apps/ql_editor`（Windows 和 Android），命令行 MCP 在 `apps/ql_mcp`。剪辑逻辑只在 `packages/editor_core`，MCP 工具在 `packages/editor_mcp`。工程文件是 `.qlproj`。
+
+桌面端启动后在本机打开 HTTP MCP，界面右上角「给 AI 用」可以复制连接。命令行 `ql_mcp` 用 stdio，配置示例在 `examples/cursor-mcp.json`。Android 默认不打开 MCP；界面里打开「允许同一网络里的手机连接」后才会监听。
+
+本机开发环境由 `tool/install-sdk.sh` 安装：Flutter 在 `~/sdk/flutter`，Android SDK 在 `~/sdk/android-sdk`，签名钥匙在 `~/sdk/signing`（不进仓库）。GitHub Actions 发版时从仓库密钥读取同一把钥匙：`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。密钥还没配到 GitHub 时，CI 会打出用调试钥匙签名的 APK，并在日志里说明。
+
+Windows 安装包只能在 GitHub Actions 的 Windows 机器上编。打 `v*` 标签会同时上传安装包和 APK。
 
 ## 提交
 
@@ -72,4 +78,4 @@ Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机�
 
 ## 最近一轮
 
-2026-11-28：发版规则补上环境要求。Android SDK 装进开发环境，签名钥匙只放环境密钥，两者都不进仓库，换机器继续用同一套打包签名。没有改应用代码，没有发版，没有改 `README.md`。仓库里还没有 Android 工程，这轮没有编译。
+2026-11-28：做出轻剪。工程、命令行 MCP、桌面里的 MCP 和界面都在这个仓库里。本机 `flutter build apk --debug` 和 `flutter build apk --release` 都通过。release 包用 `~/sdk/signing/ql-release.jks` 签名，证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`。这台 Linux 机器编不了 Windows 安装包，安装包由打 `v*` 标签后的 GitHub Actions 编。GitHub 仓库还没配签名密钥，CI 打出来的 APK 会先用调试钥匙，配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后才会用同一把钥匙。钥匙文件不要提交。

@@ -1,0 +1,4 @@
+{
+  "user": "ubuntu",
+  "install": "bash tool/install-sdk.sh"
+}

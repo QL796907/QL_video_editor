@@ -1,0 +1,15 @@
+name: ql_mcp
+description: Command-line MCP server for 轻剪.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  editor_mcp:
+    path: ../../packages/editor_mcp
+
+executables:
+  ql_mcp: ql_mcp

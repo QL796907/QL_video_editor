@@ -1,0 +1,13 @@
+name: ql_video_editor
+publish_to: none
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/editor_core
+  - packages/editor_mcp
+  - apps/ql_mcp
+  - apps/ql_editor
+
+dev_dependencies:
+  lints: ^6.0.0

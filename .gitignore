@@ -1,2 +1,7 @@
 *.jks
 *.keystore
+.dart_tool/
+build/
+**/local.properties
+installer/payload/
+installer/dist/
