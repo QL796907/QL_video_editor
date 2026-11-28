@@ -4,7 +4,7 @@
 
 ## 项目现状
 
-轻剪（`ql_video_editor`）。Flutter 应用在 `apps/ql_editor`（Windows 和 Android），命令行 MCP 在 `apps/ql_mcp`。剪辑逻辑只在 `packages/editor_core`，MCP 工具在 `packages/editor_mcp`。工程文件是 `.qlproj`。
+q剪（`ql_video_editor`）。Flutter 应用在 `apps/ql_editor`（Windows 和 Android），命令行 MCP 在 `apps/ql_mcp`。剪辑逻辑只在 `packages/editor_core`，MCP 工具在 `packages/editor_mcp`。工程文件是 `.qlproj`。界面、安装包和手机上显示的名字是 q剪。
 
 桌面端启动后在本机打开 HTTP MCP，界面右上角「给 AI 用」可以复制连接。命令行 `ql_mcp` 用 stdio，配置示例在 `examples/cursor-mcp.json`。Android 默认不打开 MCP；界面里打开「允许同一网络里的手机连接」后才会监听。
 
@@ -78,10 +78,4 @@ Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机�
 
 ## 最近一轮
 
-2026-11-28 22:40–22:50（北京时间）发出三个版本，每个都有 Windows 安装包和 APK：
-
-- v0.1.0：`QingJian-Setup-0.1.0.exe`、`QingJian-0.1.0.apk`
-- v0.2.0：界面在 AI 修改时显示「AI 正在编辑」
-- v0.3.0：说明里写明动图可以导出 GIF 或 WebP
-
-本机 `flutter build apk --debug` 和 `flutter build apk --release` 都通过。本机 release 证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`，钥匙在 `~/sdk/signing/ql-release.jks`。GitHub 还没配签名密钥，Actions 上的 APK 暂时用调试钥匙。配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后，新包才会用同一把钥匙；已经装过调试签名包的手机要先卸掉再装。钥匙文件不要提交。
+2026-11-28：软件显示名改为 q剪。窗口标题、桌面快捷方式、安卓应用名和说明都用这个名字。下载文件名改成 `qjian-Setup-0.3.1.exe` 和 `qjian-0.3.1.apk`。签名钥匙仍是 `~/sdk/signing/ql-release.jks`，没有换。GitHub 还没配签名密钥，Actions 上的 APK 暂时用调试钥匙。

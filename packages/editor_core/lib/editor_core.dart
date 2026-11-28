@@ -1,4 +1,4 @@
-/// Shared editing core for 轻剪.
+/// Shared editing core for q剪.
 library;
 
 export 'src/commands.dart';

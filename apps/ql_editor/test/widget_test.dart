@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ql_editor/main.dart';
 
 void main() {
-  testWidgets('打开后能看到轻剪', (tester) async {
-    await tester.pumpWidget(const QingJianApp(enablePreview: false));
-    expect(find.text('轻剪'), findsOneWidget);
+  testWidgets('打开后能看到q剪', (tester) async {
+    await tester.pumpWidget(const QJianApp(enablePreview: false));
+    expect(find.text('q剪'), findsOneWidget);
     expect(find.text('素材'), findsOneWidget);
     expect(find.text('主轨'), findsOneWidget);
   });
@@ -16,7 +16,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(const QingJianApp(enablePreview: false));
+    await tester.pumpWidget(const QJianApp(enablePreview: false));
     await tester.pump();
     expect(tester.takeException(), isNull);
     expect(find.text('素材'), findsOneWidget);

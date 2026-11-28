@@ -1,5 +1,5 @@
 name: ql_mcp
-description: Command-line MCP server for 轻剪.
+description: Command-line MCP server for q剪.
 publish_to: none
 version: 0.1.0
 resolution: workspace

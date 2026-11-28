@@ -20,7 +20,7 @@ base class QlMcpServer extends MCPServer with ToolsSupport, ResourcesSupport {
   QlMcpServer(super.channel, this.editor)
     : super.fromStreamChannel(
         implementation: Implementation(name: 'ql_mcp', version: '0.1.0'),
-        instructions: '操作轻剪工程。先 project_create 或 project_open，改完用 project_get_state 查看。',
+        instructions: '操作q剪工程。先 project_create 或 project_open，改完用 project_get_state 查看。',
       ) {
     for (final spec in EditorTools.specs) {
       registerTool(

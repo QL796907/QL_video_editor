@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "qingjian": {
+    "qjian": {
       "command": "ql_mcp",
       "args": []
     }

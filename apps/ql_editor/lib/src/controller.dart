@@ -58,7 +58,7 @@ class EditorController extends ChangeNotifier {
     return '''
 {
   "mcpServers": {
-    "qingjian": {
+    "qjian": {
       "url": "$url",
       "headers": {"Authorization": "Bearer $token"}
     }

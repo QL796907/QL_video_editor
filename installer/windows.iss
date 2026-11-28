@@ -3,13 +3,13 @@
 #endif
 
 [Setup]
-AppName=轻剪
+AppName=q剪
 AppVersion={#AppVersion}
-AppPublisher=轻剪
-DefaultDirName={autopf}\QingJian
-DefaultGroupName=轻剪
+AppPublisher=q剪
+DefaultDirName={autopf}\q剪
+DefaultGroupName=q剪
 OutputDir=dist
-OutputBaseFilename=QingJian-Setup-{#AppVersion}
+OutputBaseFilename=qjian-Setup-{#AppVersion}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2
@@ -20,8 +20,8 @@ WizardStyle=modern
 Source: "payload\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{group}\轻剪"; Filename: "{app}\ql_editor.exe"
-Name: "{autodesktop}\轻剪"; Filename: "{app}\ql_editor.exe"
+Name: "{group}\q剪"; Filename: "{app}\ql_editor.exe"
+Name: "{autodesktop}\q剪"; Filename: "{app}\ql_editor.exe"
 
 [Run]
-Filename: "{app}\ql_editor.exe"; Description: "打开轻剪"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ql_editor.exe"; Description: "打开q剪"; Flags: nowait postinstall skipifsilent

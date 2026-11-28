@@ -6,18 +6,18 @@ import 'src/editor_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
-  runApp(const QingJianApp());
+  runApp(const QJianApp());
 }
 
-class QingJianApp extends StatelessWidget {
-  const QingJianApp({super.key, this.enablePreview = true});
+class QJianApp extends StatelessWidget {
+  const QJianApp({super.key, this.enablePreview = true});
 
   final bool enablePreview;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '轻剪',
+      title: 'q剪',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2F6FED)),
         useMaterial3: true,

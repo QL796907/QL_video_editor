@@ -122,7 +122,7 @@ Future<Map<String, Object?>> _method(
           'resources': {'listChanged': false},
         },
         'serverInfo': {'name': 'ql_mcp', 'version': '0.1.0'},
-        'instructions': '操作轻剪的当前工程。改完可以调用 project_get_state 查看结果。',
+        'instructions': '操作q剪的当前工程。改完可以调用 project_get_state 查看结果。',
       };
     case 'ping':
       return {};

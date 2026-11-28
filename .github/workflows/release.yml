@@ -113,8 +113,8 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           mkdir -p out
-          mv dist/android-apk/app-release.apk "out/QingJian-${version}.apk"
-          mv dist/windows-installer/*.exe "out/QingJian-Setup-${version}.exe"
+          mv dist/android-apk/app-release.apk "out/qjian-${version}.apk"
+          mv dist/windows-installer/*.exe "out/qjian-Setup-${version}.exe"
       - uses: softprops/action-gh-release@v2
         with:
           files: out/*

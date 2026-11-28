@@ -58,7 +58,7 @@ class _EditorPageState extends State<EditorPage> {
     final project = controller.session.project;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('轻剪'),
+        title: const Text('q剪'),
         actions: [
           IconButton(
             tooltip: '撤销',
