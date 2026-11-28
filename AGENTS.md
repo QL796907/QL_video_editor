@@ -78,4 +78,4 @@ Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机�
 
 ## 最近一轮
 
-2026-11-28：软件显示名改为 q剪。窗口标题、桌面快捷方式、安卓应用名和说明都用这个名字。下载文件名改成 `qjian-Setup-0.3.1.exe` 和 `qjian-0.3.1.apk`。签名钥匙仍是 `~/sdk/signing/ql-release.jks`，没有换。GitHub 还没配签名密钥，Actions 上的 APK 暂时用调试钥匙。
+2026-11-28：软件显示名改为 q剪，并已发出 v0.3.1。窗口标题、桌面快捷方式、安卓应用名和说明都用这个名字。Release 里的文件是 `qjian-Setup-0.3.1.exe` 和 `qjian-0.3.1.apk`。签名钥匙仍是 `~/sdk/signing/ql-release.jks`，没有换。GitHub 还没配签名密钥，Actions 上的 APK 暂时用调试钥匙。
