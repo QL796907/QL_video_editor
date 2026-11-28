@@ -25,6 +25,13 @@ alwaysApply: true
 
 两个文件都放进同一次 GitHub Release。还没做出这两个包，就不能当作一次发版。
 
+Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机器还能继续打包、签名：
+
+- Android SDK 装进开发环境（环境的安装步骤或环境快照），并写好 `ANDROID_HOME` 一类路径。不要只装在某一次临时会话里。
+- 签名钥匙只放环境密钥：keystore 文件、store 密码、key 别名、key 密码。仓库里不放钥匙，也不写密码；`.gitignore` 忽略 `*.jks`、`*.keystore`。
+- 还没有钥匙时生成一对，立刻存进环境密钥，之后一直用这一对签 release APK，保证用户能覆盖安装。
+- 新机器或新会话从环境里取 SDK 和钥匙。环境里还没有时要补上，不能临时换一把新钥匙发版。
+
 ## AGENTS.md
 
 - 根目录没有 `AGENTS.md` 时，自动创建。文件名用 `AGENTS.md`。
