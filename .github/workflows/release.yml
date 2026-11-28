@@ -77,7 +77,18 @@ jobs:
       - name: Collect app files
         shell: pwsh
         run: |
-          Copy-Item -Recurse apps/ql_editor/build/windows/x64/runner/Release/* installer/payload/
+          $release = "apps/ql_editor/build/windows/x64/runner/Release"
+          if (-not (Test-Path "$release\ql_editor.exe")) {
+            throw "Windows build did not produce ql_editor.exe"
+          }
+          Get-ChildItem $release | ForEach-Object {
+            Copy-Item $_.FullName -Destination "installer/payload" -Recurse -Force
+          }
+          foreach ($name in @("ql_editor.exe", "ql_mcp.exe", "ffmpeg.exe", "ffprobe.exe")) {
+            if (-not (Test-Path "installer/payload/$name")) {
+              throw "installer payload is missing $name"
+            }
+          }
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
       - name: Build installer
