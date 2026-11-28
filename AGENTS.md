@@ -78,4 +78,4 @@ Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机�
 
 ## 最近一轮
 
-2026-11-28：做出轻剪。工程、命令行 MCP、桌面里的 MCP 和界面都在这个仓库里。本机 `flutter build apk --debug` 和 `flutter build apk --release` 都通过。release 包用 `~/sdk/signing/ql-release.jks` 签名，证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`。这台 Linux 机器编不了 Windows 安装包，安装包由打 `v*` 标签后的 GitHub Actions 编。GitHub 仓库还没配签名密钥，CI 打出来的 APK 会先用调试钥匙，配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后才会用同一把钥匙。钥匙文件不要提交。
+2026-11-28：v0.1.0 已发布，Release 里有 `QingJian-Setup-0.1.0.exe` 和 `QingJian-0.1.0.apk`。本机 debug 和 release APK 都编过，本机 release 包的证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`（钥匙在 `~/sdk/signing/ql-release.jks`）。GitHub 还没配签名密钥，Actions 打出来的 APK 暂时用调试钥匙。配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后，新包才会用同一把钥匙；钥匙文件不要提交。这一轮界面在 AI 修改时显示「AI 正在编辑」。

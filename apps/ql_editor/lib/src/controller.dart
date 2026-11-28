@@ -12,6 +12,7 @@ class EditorController extends ChangeNotifier {
     tools = EditorTools(runner: createRunner(), probe: createProbe());
     tools.onBegin = () {
       aiBusy = true;
+      status = 'AI 正在编辑';
       _emit();
     };
     tools.onFinished = (response) {

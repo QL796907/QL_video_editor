@@ -181,6 +181,57 @@ void main() {
     expect(resizedInfo.width, 80);
     expect(resizedInfo.height, 40);
   });
+
+  test('one step covers a second track, text, subtitles and keyframes', () {
+    final session = _session();
+    session.executeAll([
+      AddTrack(trackId: 'pip', kind: TrackKind.video),
+      AddClip(
+        clipId: 'c1',
+        trackId: 'pip',
+        assetId: 'a1',
+        sourceIn: 0,
+        sourceOut: 2,
+        timelineStart: 0,
+      ),
+      SetClipVolume(clipId: 'c1', volume: 0.4),
+      SetClipTransition(clipId: 'c1', transition: 'fade', duration: 0.3),
+      SetClipFilters(
+        clipId: 'c1',
+        filters: [
+          FilterSpec(name: 'eq', values: {'brightness': 0.2}),
+        ],
+      ),
+      SetClipKeyframes(
+        clipId: 'c1',
+        keyframes: [
+          Keyframe(property: 'scale', time: 0, value: 1),
+          Keyframe(property: 'scale', time: 1, value: 1.4),
+        ],
+      ),
+      AddText(
+        TextItem(id: 't1', text: '标题', timelineStart: 0, duration: 2),
+      ),
+      AddSubtitle(SubtitleCue(id: 's1', text: '你好', start: 0, end: 1)),
+    ]);
+    final clip = session.project.findClip('c1')!.clip;
+    expect(clip.volume, 0.4);
+    expect(clip.transition, 'fade');
+    expect(clip.filters.single.name, 'eq');
+    expect(clip.keyframes, hasLength(2));
+    expect(session.project.texts.single.text, '标题');
+    expect(session.project.subtitles.single.text, '你好');
+    final directory = Directory.systemTemp.createTempSync('ql-adv');
+    final path = '${directory.path}/edit.qlproj';
+    session.saveTo(path);
+    final opened = EditorSession.open(path);
+    expect(opened.project.findClip('c1')!.clip.keyframes.first.value, 1);
+    session.undo();
+    expect(session.project.findClip('c1'), isNull);
+    expect(session.project.texts, isEmpty);
+    expect(session.project.tracks.where((track) => track.id == 'pip'), isEmpty);
+    directory.deleteSync(recursive: true);
+  });
 }
 
 Future<void> _ffmpeg(List<String> args) async {
