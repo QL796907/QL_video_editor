@@ -78,4 +78,4 @@ Android SDK 和签名钥匙放在环境里，不提交进仓库，这样换机�
 
 ## 最近一轮
 
-2026-11-28：v0.1.0 已发布，Release 里有 `QingJian-Setup-0.1.0.exe` 和 `QingJian-0.1.0.apk`。本机 debug 和 release APK 都编过，本机 release 包的证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`（钥匙在 `~/sdk/signing/ql-release.jks`）。GitHub 还没配签名密钥，Actions 打出来的 APK 暂时用调试钥匙。配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后，新包才会用同一把钥匙；钥匙文件不要提交。这一轮界面在 AI 修改时显示「AI 正在编辑」。
+2026-11-28：v0.1.0 已发布，Release 里有安装包和 APK。v0.2.0 让界面在 AI 修改时显示「AI 正在编辑」。v0.3.0 的说明补上动图可以导出 GIF 或 WebP，实况沿用同一套时间线。本机 debug 和 release APK 都编过。本机 release 证书 SHA-256 是 `db7939d79152c519e56ce8fac2c891a76adee661246a5540bc2fda3fbe20a755`，钥匙在 `~/sdk/signing/ql-release.jks`。GitHub 还没配签名密钥，Actions 打出来的 APK 暂时用调试钥匙。配上 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD` 之后，新包才会用同一把钥匙。钥匙文件不要提交。
